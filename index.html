@@ -32,6 +32,23 @@
 <section class="card" id="fleet"><div class="cardhead"><div><h2>Fleet overview</h2><div class="muted">Illustrative vehicle availability</div></div><span class="status">4 VEHICLES</span></div>
 <div class="fleetrow"><span>🚐 DJ-101 · Passenger van</span><span><i class="dot"></i>Available</span></div><div class="fleetrow"><span>🚌 DJ-203 · Mini bus</span><span><i class="dot idle"></i>On route</span></div><div class="fleetrow"><span>🚕 DJ-305 · Sedan</span><span><i class="dot"></i>Available</span></div><div class="fleetrow"><span>🚚 DJ-407 · Goods carrier</span><span><i class="dot idle"></i>Maintenance</span></div>
 <div class="routebox" id="routes"><div class="muted" style="color:#b7c7d8">FEATURED SIMULATED CORRIDOR</div><strong>Dausa <span style="color:#edc875">↔</span> Jaipur</strong><p>Core operating corridor · Passenger and goods transport</p><div class="routevisual"><span>DAUSA</span><div class="line"></div><span>JAIPUR</span></div></div></section></div>
+
+<section class="card" id="fleet-management" style="margin-top:18px">
+ <div class="cardhead"><div><h2>Fleet & driver management</h2><div class="muted">Manage fictional vehicles, availability and maintenance</div></div><span class="status">PHASE 3</span></div>
+ <div class="notice" style="margin-bottom:14px">All vehicle prices, fuel figures, driver labels and distances are sample assumptions for this simulator, not market quotations or real fleet records.</div>
+ <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;min-width:680px">
+ <thead><tr style="text-align:left;color:var(--muted);border-bottom:1px solid var(--line)"><th style="padding:9px">Vehicle</th><th>Type / capacity</th><th>Fuel / efficiency</th><th>Odometer</th><th>Status</th><th>Action</th></tr></thead>
+ <tbody id="fleetManagerRows"></tbody></table></div>
+ <div class="section" style="grid-template-columns:1fr 1fr;margin-top:16px">
+  <div><h2 style="margin-bottom:9px">Driver roster</h2><div id="driverRoster" class="muted"></div></div>
+  <div><h2 style="margin-bottom:9px">Route cost estimator</h2>
+   <label class="muted" for="routeVehicle">Choose vehicle</label><select id="routeVehicle" style="display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;margin:5px 0 10px;background:white"></select>
+   <label class="muted" for="tripCount">Number of one-way trips</label><input id="tripCount" type="number" min="1" max="20" value="1" style="display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;margin:5px 0 10px">
+   <button class="btn approve" onclick="estimateRouteCost()">Estimate fuel cost</button>
+   <div id="routeEstimate" class="muted" style="margin-top:10px">Demo assumption: 65 km one way; fuel price ₹100 per litre.</div>
+  </div>
+ </div>
+</section>
 <section class="card" id="simulation" style="margin-top:18px"><div class="cardhead"><div><h2>Daily operating simulation</h2><div class="muted">Run one fictional business day and see its financial result</div></div><button class="btn approve" onclick="runSimulationDay()">Run one simulation day</button></div><div class="grid" style="grid-template-columns:repeat(3,1fr)"><div><div class="muted">Today revenue</div><div class="metric" id="dayRevenue">₹0</div></div><div><div class="muted">Today expenses</div><div class="metric" id="dayExpenses">₹0</div></div><div><div class="muted">Today net result</div><div class="metric" id="dayNet">₹0</div></div></div><div class="muted" id="simulationMessage" style="margin-top:12px">No simulation day has been run. All values are fictional.</div></section><div class="footer" id="future">DAUSA + JAIPUR TRANSPORTATION COMPANY · VIRTUAL BUSINESS SIMULATOR · PROTOTYPE V0.1</div>
 </div></main></div>
 <script>
