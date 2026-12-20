@@ -1,0 +1,1 @@
+{"name":"Dausa Jaipur Transport Simulator","short_name":"DJ Transport","description":"Simulated customer, driver and founder transport app.","start_url":"./app.html","scope":"./","display":"standalone","background_color":"#f4f6fa","theme_color":"#101d32","icons":[{"src":"icons/app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
